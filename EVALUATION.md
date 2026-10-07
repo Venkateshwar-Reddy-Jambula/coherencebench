@@ -6,7 +6,7 @@ Follow these steps exactly so that results are comparable across labs.
 ## 1. Install
 
 ```bash
-git clone https://github.com/Venkateshwar-PortoAI/coherencebench.git
+git clone https://github.com/Venkat-RJ/coherencebench.git
 cd coherencebench
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"

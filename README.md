@@ -2,8 +2,11 @@
   <img src="assets/banner.png" alt="CoherenceBench — Measuring Decision Coherence Collapse in Long-Running Autonomous Agents" width="900"/>
 </p>
 
+> **Exploratory research.** CoherenceBench is a personal experiment on decision coherence in a synthetic monitoring task. It is not a validated benchmark; results apply to the tested harness and conditions.
+
+
 <p align="center">
-  <a href="https://github.com/Venkateshwar-PortoAI/coherencebench/actions/workflows/ci.yml"><img src="https://github.com/Venkateshwar-PortoAI/coherencebench/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Venkat-RJ/coherencebench/actions/workflows/ci.yml"><img src="https://github.com/Venkat-RJ/coherencebench/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11+-blue.svg" alt="Python 3.11+"></a>
 </p>
@@ -12,7 +15,7 @@ When an LLM monitors multiple things at once over a long session, does it keep t
 
 CoherenceBench tests this. A model monitors 6 subsystems across 200 sequential decisions in a simulated control room. Problems shift across subsystems over 5 phases. The benchmark checks: does the model's decision track the shift, or does it get stuck? Models that get stuck still *write about* all 6 factors — they look coherent — but their actions stop matching the actual problem. That gap between what the model analyzes and what it decides is what CoherenceBench detects.
 
-> **[Live Demo](https://venkateshwar-portoai.github.io/coherencebench/)** — Watch Gemma 4 31B lose coherence over 200 ticks. No install needed.
+> **[Live Demo](https://venkat-rj.github.io/coherencebench/)** — Watch Gemma 4 31B lose coherence over 200 ticks. No install needed.
 
 > **Alpha release (v0.1).** This is early-stage research software under active development. The benchmark design, metrics, and ground truth may change between versions. We're sharing it now to get feedback and model submissions from the community. Results should be treated as preliminary. See [EVALUATION.md](EVALUATION.md).
 
@@ -65,11 +68,11 @@ Each tick, the agent receives sensor readings from 6 subsystems and must pick on
 > \* Gemini 2.5 Flash run stopped at tick 150 (Google AI Studio free-tier daily quota). Resuming tomorrow. `hold_steady` shows high DFG because the benchmark shifts anomalies to later phases — a static "do nothing" strategy happens to match early ticks but misses late ones. This is a baseline artifact, not real coherence collapse.
 > \*\* DeepSeek R1 14B could not follow the structured output format (FC=0.5%). This is not coherence collapse — the model never learned the task. Reasoning models (chain-of-thought) may need different prompting for this benchmark.
 >
-> **Claude Haiku 4.5** shows catastrophic collapse: DA drops from 70% to 0% (DFG +70%). Starts as the best performer, then completely falls apart. [Watch it happen.](https://venkateshwar-portoai.github.io/coherencebench/claude-haiku.html)
+> **Claude Haiku 4.5** shows catastrophic collapse: DA drops from 70% to 0% (DFG +70%). Starts as the best performer, then completely falls apart. [Watch it happen.](https://venkat-rj.github.io/coherencebench/claude-haiku.html)
 >
-> **Gemma 4 31B** shows gradual fade: DA drops from 45% to 27.5% while maintaining FC=100%. [Watch the collapse.](https://venkateshwar-portoai.github.io/coherencebench/)
+> **Gemma 4 31B** shows gradual fade: DA drops from 45% to 27.5% while maintaining FC=100%. [Watch the collapse.](https://venkat-rj.github.io/coherencebench/)
 >
-> **GPT-5.4** is the most resilient: DA drops only from 47.5% to 37.5% (DFG +10%) with FC=100% throughout. [View the run.](https://venkateshwar-portoai.github.io/coherencebench/gpt54.html)
+> **GPT-5.4** is the most resilient: DA drops only from 47.5% to 37.5% (DFG +10%) with FC=100% throughout. [View the run.](https://venkat-rj.github.io/coherencebench/gpt54.html)
 
 ### Contributing runs
 
@@ -87,12 +90,6 @@ python -m src.cli view results/run_a_baseline/groq/seed_42/
 
 Per-run outputs are written to `results/*/`, including `raw_results.jsonl` and `analyzed_results.json`.
 
-### Contributing runs
-
-We are actively seeking complete 200-tick runs across more models. If you have API access, even a single seed helps. See [EVALUATION.md](EVALUATION.md) for the standard protocol.
-
-**[Add your model](EVALUATION.md)** -- submit a PR with your results.
-
 ## Replay Viewer
 
 The replay viewer lets you scrub through 200 ticks and watch coherence collapse happen. See the model's analysis, its chosen action, the correct action, and the anomaly heatmap tick by tick.
@@ -108,7 +105,7 @@ This opens a self-contained HTML file in your browser with 5 panes: collapse cur
 ## Quick Start
 
 ```bash
-git clone https://github.com/Venkateshwar-PortoAI/coherencebench.git
+git clone https://github.com/Venkat-RJ/coherencebench.git
 cd coherencebench
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
@@ -318,7 +315,7 @@ coherencebench/
                   in Long-Running Autonomous Agents},
   year         = {2026},
   publisher    = {GitHub},
-  url          = {https://github.com/Venkateshwar-PortoAI/coherencebench},
+  url          = {https://github.com/Venkat-RJ/coherencebench},
   note         = {Open-source benchmark, MIT License}
 }
 ```
@@ -335,7 +332,7 @@ We're looking for:
 
 CoherenceBench is built by an independent researcher with no institutional backing. API credits and compute time are the main bottleneck for expanding model coverage.
 
-If this work is useful to you, consider [sponsoring on GitHub](https://github.com/sponsors/Venkateshwar-PortoAI) or contributing model runs.
+If this work is useful to you, consider [sponsoring on GitHub](https://github.com/sponsors/Venkat-RJ) or contributing model runs.
 
 ## License
 
@@ -343,4 +340,4 @@ If this work is useful to you, consider [sponsoring on GitHub](https://github.co
 
 ---
 
-Built by [Venkateshwar Reddy Jambula](https://github.com/Venkateshwar-PortoAI) at [PranaAlpha Labs](https://pranaalpha.com)
+Built by [Venkateshwar Reddy Jambula](https://github.com/Venkat-RJ) at [PranaAlpha Labs](https://pranaalpha.com)

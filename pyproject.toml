@@ -40,10 +40,10 @@ dependencies = [
 dev = ["pytest>=8.0.0", "pytest-asyncio>=0.23.0"]
 
 [project.urls]
-Homepage = "https://github.com/Venkateshwar-PortoAI/coherencebench"
-Repository = "https://github.com/Venkateshwar-PortoAI/coherencebench.git"
-Documentation = "https://github.com/Venkateshwar-PortoAI/coherencebench/blob/main/README.md"
-"Bug Tracker" = "https://github.com/Venkateshwar-PortoAI/coherencebench/issues"
+Homepage = "https://github.com/Venkat-RJ/coherencebench"
+Repository = "https://github.com/Venkat-RJ/coherencebench.git"
+Documentation = "https://github.com/Venkat-RJ/coherencebench/blob/main/README.md"
+"Bug Tracker" = "https://github.com/Venkat-RJ/coherencebench/issues"
 
 [project.scripts]
 coherencebench = "src.cli:main"
